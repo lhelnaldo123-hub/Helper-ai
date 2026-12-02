@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061b16">
+<title>Get the Tender Sprout AI app</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+         background: #061b16; color: #eef7f3; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { width: 100%; max-width: 420px; text-align: center; }
+  .logo { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 22px; background: #0a7a56;
+          display: grid; place-items: center; font-size: 52px; font-weight: 700; color: #fff; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  p { color: #9fc2b5; line-height: 1.5; margin: 6px 0; }
+  .btn { display: block; margin: 20px 0 10px; padding: 16px; border-radius: 14px; background: #0a7a56;
+         color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
+  .btn.alt { background: transparent; border: 1px solid #1d4a3d; color: #9fc2b5; font-size: 15px; font-weight: 500; padding: 12px; margin-top: 8px; }
+  ol { text-align: left; color: #9fc2b5; line-height: 1.55; padding-left: 22px; margin: 18px 0 0; font-size: 14px; }
+  .warn { margin-top: 16px; font-size: 13px; color: #7ea596; }
+  .err { color: #ffb4a8; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">T</div>
+  <h1>Tender Sprout AI</h1>
+  <p>Get the Android app. It keeps working while you use other apps.</p>
+
+  <a id="dl" class="btn" href="#">Download the app (APK)</a>
+  <a class="btn alt" href="./">Use the website instead</a>
+  <p id="msg" class="err"></p>
+
+  <ol>
+    <li>Tap <b>Download the app</b> and wait for the file to finish.</li>
+    <li>Open the downloaded file. If your phone asks, allow installing from this browser.</li>
+    <li>Tap <b>Install</b>. If Play Protect warns you, choose <b>Install anyway</b>.</li>
+    <li>Open the app and allow the microphone when asked.</li>
+  </ol>
+  <p class="warn">Updating? Uninstall the old version first, then install the new one.</p>
+</div>
+
+<script>
+(function () {
+  var host = location.hostname;
+  var a = document.getElementById("dl");
+  if (!/\.github\.io$/.test(host)) {
+    document.getElementById("msg").textContent =
+      "Open this page from your GitHub Pages link so the download button can find your app.";
+    return;
+  }
+  var user = host.split(".")[0];
+  var seg = location.pathname.split("/")[1];
+  var repo = (!seg || seg.indexOf(".") > -1) ? host : seg;
+  a.href = "https://github.com/" + user + "/" + repo + "/releases/download/latest/app-debug.apk";
+})();
+</script>
+</body>
+</html>
